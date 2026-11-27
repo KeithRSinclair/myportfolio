@@ -58,8 +58,8 @@ export default function ContactForm() {
       <div className="max-w-5xl mx-auto px-4">
         <div className="mb-10 text-center">
           <p className="text-sm uppercase tracking-[0.32em] text-sky-400">Contact</p>
-          <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-white">
-            Let's build something together
+          <h2 className="mt-3 text-3xl sm:text-4xl text-white">
+            Whether you need help for a day, a week, a month, or even a year<br /><span className="text-sm uppercase tracking-[0.32em] text-sky-400">I’ll be there for you.</span>
           </h2>
           <p className="mt-3 text-slate-300 max-w-2xl mx-auto">
             Send a quick message and I&apos;ll reply as soon as possible.

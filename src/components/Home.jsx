@@ -2,12 +2,6 @@ import React, { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import HeroAvatar from "./HeroAvatar";
 import { useNavigate } from "react-router-dom";
-import BlenderIcon from "/icons/blender.png";
-import ReactIcon from "/icons/react.png";
-import GsapIcon from "/icons/gsap.png";
-import InkscapeIcon from "/icons/inkscape.png";
-import ThreeIcon from "/icons/three.png";
-import UnityIcon from "/icons/unity.png";
 
 export default function Home({ isActive }) {
   const navigate = useNavigate();
@@ -49,7 +43,7 @@ export default function Home({ isActive }) {
           },
         },
       ).fromTo(
-        ".job-title",
+        ".job-title, .contact-btn",
         { y: 30, opacity: 0, scale: 1.2 },
         {
           y: 0,
@@ -57,6 +51,7 @@ export default function Home({ isActive }) {
           duration: 0.55,
           ease: "elastic.out(1, 0.3)",
           scale: 1,
+          clearProps: "transform",
         },
         "-=0.8",
       );
@@ -68,14 +63,14 @@ export default function Home({ isActive }) {
   return (
     <section
       ref={sectionRef}
-      className={`${isActive ? "" : "hidden"} bg-slate-950 text-slate-100 py-20 relative overflow-hidden`}
+      className={`${isActive ? "" : "hidden"} min-h-fit bg-slate-950 text-slate-100 py-8 md:py-12 relative overflow-hidden`}
     >
       {/* Subtle background ambient glow */}
       <div className="absolute -top-40 -left-40 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-6xl mx-auto px-4 relative z-10">
-        <div className="mb-16 text-center lg:mb-12 -translate-y-10">
+        <div className="mb-4 text-center">
           <div className="flex flex-col items-center">
             <h1 className="font-extrabold leading-none tracking-tight">
               {/* Mobile Heading */}
@@ -112,119 +107,21 @@ export default function Home({ isActive }) {
           </div>
         </div>
 
-        {/* Outer Grid Layout Layout Wrapper */}
-        <div className="grid gap-4 lg:grid-cols-12 items-center mt-2 max-h-screen landscape:grid-cols-2 landscape:gap-2 lg:landscape:grid-cols-12">
-          <div className="w-full min-h-130 md:min-h-150 lg:min-h-120 lg:h-[70vh] lg:col-span-7 relative">
-            <div className="hero-3d-layout">
-              <HeroAvatar isActive={isActive} />
-            </div>
-            <div className="w-full flex justify-center items-center hero-button">
-              <button
-                onClick={() => navigate("/contact")}
-                className="absolute ml-2 lg:ml-4 md:ml-0 left-1/2 lg:left-1/4 md:left-1/2 -translate-x-1/2 bottom-0 md:bottom-8 lg:bottom-48 xl:bottom-56 z-50 px-8 py-3 rounded-xl font-semibold text-black shadow-[0_0_12px_rgba(255,255,255,0.8)] lg:landscape:bottom-32 hover:scale-110"
-                style={{
-                  background:
-                    "linear-gradient(90deg, rgb(56, 189, 248), rgb(168, 85, 247), rgb(244, 114, 182))",
-                }}
-              >
-                Contact Me
-              </button>
-            </div>
+        <div className="mt-2 flex flex-col items-center">
+          <div className="w-full flex justify-center">
+            <HeroAvatar isActive={isActive} />
           </div>
 
-          {/* Tech Grid Area: Full screen row on mobile, Right 5-columns wide space on Desktop */}
-          <div className="w-full lg:col-span-5 space-y-6 mt-2">
-            <h3 className="text-xl font-bold text-slate-200 uppercase tracking-wider text-center lg:text-left">
-              My Creative Pipeline
-            </h3>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              {/* Card 1: Blender */}
-              <div className="group relative rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition-all duration-300 hover:border-sky-500/50 hover:bg-slate-900/80 hover:shadow-[0_0_30px_rgba(14,165,233,0.15)]">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-orange-500/10 text-orange-400 group-hover:scale-110 transition-transform duration-300">
-                    <img src={BlenderIcon} alt="BlenderIcon" />
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="text-lg font-bold text-white group-hover:text-orange-400 transition-colors duration-300">
-                      Blender
-                    </h4>
-                    <p className="text-xs uppercase tracking-widest text-orange-500/80 font-bold">
-                      Modeling & Pipeline Optimization
-                    </p>
-                    <p className="text-sm text-slate-400 leading-relaxed mt-2">
-                      Low-poly asset generation, UV packing, texture baking, and
-                      custom glTF compression to ensure rapid loading.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 2: React */}
-              <div className="group relative rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition-all duration-300 hover:border-sky-500/50 hover:bg-slate-900/80 hover:shadow-[0_0_30px_rgba(14,165,233,0.15)]">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-sky-500/10 text-sky-400 group-hover:scale-110 transition-transform duration-300">
-                    <img src={ReactIcon} alt="ReactIcon" />
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="text-lg font-bold text-white group-hover:text-sky-400 transition-colors duration-300">
-                      React
-                    </h4>
-                    <p className="text-xs uppercase tracking-widest text-sky-500/80 font-bold">
-                      Component Architecture
-                    </p>
-                    <p className="text-sm text-slate-400 leading-relaxed mt-2">
-                      Building modular UI overlay systems, accessible custom web
-                      controls, state hydration, and reactive event flows.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 3: Three.js / Fiber */}
-              <div className="group relative rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition-all duration-300 hover:border-sky-500/50 hover:bg-slate-900/80 hover:shadow-[0_0_30px_rgba(14,165,233,0.15)]">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-indigo-500/10 text-indigo-400 group-hover:scale-110 transition-transform duration-300">
-                    <img src={ThreeIcon} alt="ThreeIcon" />
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="text-lg font-bold text-white group-hover:text-indigo-400 transition-colors duration-300">
-                      Three.js / R3F
-                    </h4>
-                    <p className="text-xs uppercase tracking-widest text-indigo-500/80 font-bold">
-                      Rendering & Custom Shaders
-                    </p>
-                    <p className="text-sm text-slate-400 leading-relaxed mt-2">
-                      Real-time rendering, custom GLSL shaders, camera controls,
-                      post-processing stacks, and GPU instantiation.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Card 4: Unity */}
-              <div className="group relative rounded-2xl border border-slate-800 bg-slate-900/40 p-6 transition-all duration-300 hover:border-sky-500/50 hover:bg-slate-900/80 hover:shadow-[0_0_30px_rgba(14,165,233,0.15)]">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-pink-500/10 text-pink-400 group-hover:scale-110 transition-transform duration-300">
-                    <img src={UnityIcon} alt="UnityIcon" />
-                  </div>
-                  <div className="space-y-1">
-                    <h4 className="text-lg font-bold text-white group-hover:text-pink-400 transition-colors duration-300">
-                      Unity
-                    </h4>
-                    <p className="text-xs uppercase tracking-widest text-pink-500/80 font-bold">
-                      Logic & Complex Mechanics
-                    </p>
-                    <p className="text-sm text-slate-400 leading-relaxed mt-2">
-                      Adapting state machine behaviors, complex physics
-                      integration, game-logic structures, and WebGL export
-                      practices.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <button
+            onClick={() => navigate("/contact")}
+            className="contact-btn opacity-0 mt-4 z-50 px-8 py-3 rounded-xl font-semibold text-black hover:scale-110"
+            style={{
+              background:
+                "linear-gradient(90deg, rgb(56, 189, 248), rgb(168, 85, 247), rgb(244, 114, 182))",
+            }}
+          >
+            Contact Me
+          </button>
         </div>
       </div>
     </section>

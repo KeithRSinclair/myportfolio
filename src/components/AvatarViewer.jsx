@@ -339,8 +339,8 @@ export default function AvatarViewer({ onLoaded, onTechClick, isActive = true })
   }, [isActive]);
 
   return (
-    <div className="w-full flex flex-col items-center md:items-start">
-      <div className="w-full max-w-120 h-120">
+    <div className="w-full flex flex-col items-center">
+      <div className="w-full max-w-120 h-[min(55vh,30rem)] min-h-72">
         <Canvas
           camera={{ position: [0, 1, 10.5], fov: 48.5 }}
           shadows={{ type: THREE.PCFShadowMap }}

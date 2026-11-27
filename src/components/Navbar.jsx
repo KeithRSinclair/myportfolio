@@ -70,7 +70,7 @@ export default function Navbar() {
                   <div
                     className={`flex flex-col items-center font-medium transition-all duration-300 ${
                       isActive
-                        ? `text-black` 
+                        ? `text-slate-500` 
                         : `text-sky-400 ${shadow3D} hover:scale-125`
                     }`}
                   >
